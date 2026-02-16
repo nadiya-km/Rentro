@@ -4,43 +4,36 @@ import api from '@/services/api';
 const store = createStore({
 	state() {
 		return {
-			loginStatus: null,
+			loginStatus: false,
 		};
 	},
 
 	getters: {
 		isLoggedIn(state) {
-			return !!state.loginStatus;
+			return state.loginStatus;
 		},
 	},
 
 	mutations: {
-		SET_USER(state, loginStatus) {
-			state.loginStatus = loginStatus;
+		SET_USER(state, status) {
+			state.loginStatus = status;
 		},
 		CLEAR_USER(state) {
-			state.loginStatus = null;
+			state.loginStatus = false;
 		},
 	},
 
 	actions: {
-		login({ commit }, loginStatus) {
-			commit('SET_USER', loginStatus);
-		},
-
 		async fetchUser({ commit }) {
 			try {
-				const res = await api.get('/user/login-status', {
-					withCredentials: true,
-				});
+				const res = await api.get('/user/login-status', { withCredentials: true });
 				commit('SET_USER', res.data.loginStatus);
 			} catch {
 				commit('CLEAR_USER');
 			}
 		},
-
 		async logout({ commit }) {
-			await api.get('/logout');
+			await api.post('/user/logout');
 			commit('CLEAR_USER');
 		},
 	},

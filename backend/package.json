@@ -4,8 +4,9 @@
 	"description": "",
 	"main": "index.js",
 	"scripts": {
-		"build":"npm i",
-		"start": "node index"
+		"build": "npm i",
+		"start": "node index",
+		"dev": "nodemon index.js"
 	},
 	"keywords": [],
 	"author": "",

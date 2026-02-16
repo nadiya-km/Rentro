@@ -1,15 +1,12 @@
 <template>
 	<div class="login-wrapper d-flex justify-content-center align-items-center">
 		<div class="login-card shadow-lg p-4">
-			<!-- Logo -->
 			<div class="text-center mb-3">
 				<img src="@/assets/images/logo.png" height="60" />
 			</div>
 
-			<!-- Title -->
 			<h3 class="text-center mb-4 text-light">Welcome Back</h3>
 
-			<!-- Form -->
 			<form @submit.prevent="login">
 				<div class="form-group">
 					<label class="text-light">Email</label>
@@ -65,7 +62,14 @@ export default {
 					password: this.password,
 				});
 
+				// ✅ Set loginStatus immediately
+				this.$store.commit('SET_USER', true);
+
+				// redirect
 				this.$router.push('/user/cars');
+
+				// optional: fetch full user info
+				await this.$store.dispatch('fetchUser');
 			} catch (err) {
 				alert(err.response?.data?.message || 'Invalid credentials!');
 			}
@@ -75,17 +79,16 @@ export default {
 </script>
 
 <style scoped>
-/* RENTRO Background */
 .login-wrapper {
 	min-height: 100vh;
 	padding: 20px;
-	background: radial-gradient(ellipse 60% 30% at 20% 5%, rgba(69, 61, 51, 0.4) 0%, transparent 50%),
+	background:
+		radial-gradient(ellipse 60% 30% at 20% 5%, rgba(69, 61, 51, 0.4) 0%, transparent 50%),
 		radial-gradient(ellipse 40% 20% at 75% 10%, rgba(54, 48, 37, 0.218) 0%, transparent 60%),
 		linear-gradient(145deg, #2a3f52 0%, #1e2532 40%, #15181f 100%);
 	color: #fdf4e6;
 }
 
-/* RENTRO Glass Card */
 .login-card {
 	width: 100%;
 	max-width: 420px;
@@ -103,7 +106,6 @@ export default {
 	box-shadow: 0 40px 80px rgba(255, 120, 70, 0.3);
 }
 
-/* Labels */
 .form-group label {
 	color: #fdf4e6;
 	font-weight: 500;
@@ -111,7 +113,6 @@ export default {
 	display: block;
 }
 
-/* RENTRO Form Inputs */
 .form-control {
 	background: rgba(37, 40, 56, 0.8);
 	border: 1px solid rgba(254, 215, 165, 0.2);
@@ -134,7 +135,6 @@ export default {
 	outline: none;
 }
 
-/* RENTRO Orange Button */
 .login-btn {
 	background: linear-gradient(135deg, #ff9960, #ff4d30);
 	border: none;
@@ -154,7 +154,6 @@ export default {
 	box-shadow: 0 10px 35px rgba(255, 120, 70, 0.6);
 }
 
-/* Links */
 .forgot {
 	color: #f0ddc5;
 	text-decoration: none;
@@ -180,7 +179,6 @@ export default {
 	text-decoration: underline;
 }
 
-/* Responsive */
 @media (max-width: 480px) {
 	.login-card {
 		margin: 0 10px;

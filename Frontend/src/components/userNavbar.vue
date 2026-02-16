@@ -1,6 +1,5 @@
 <template>
 	<nav class="navbar navbar-expand-lg navbar-dark fixed-top px-3" :style="navbarStyle">
-		<!-- BACK BUTTON -->
 		<button
 			v-if="showBack"
 			@click="goBack"
@@ -10,32 +9,29 @@
 			<
 		</button>
 
-		<!-- LOGO -->
 		<RouterLink class="navbar-brand d-flex align-items-center" to="/">
 			<img src="@/assets/images/logo2.png" alt="Logo" height="40" />
 		</RouterLink>
 
-		<!-- MOBILE TOGGLE -->
 		<button class="navbar-toggler" type="button" @click="isOpen = !isOpen">
 			<span class="navbar-toggler-icon"></span>
 		</button>
 
-		<!-- NAV MENU -->
 		<div
 			:class="['collapse navbar-collapse justify-content-end', isOpen && 'show']"
 			:style="isOpen ? mobileMenuStyle : {}"
 		>
 			<ul class="navbar-nav mx-auto">
 				<li class="nav-item d-lg-none">
-					<RouterLink class="nav-link" to="/user/profile">Profile</RouterLink>
+					<RouterLink class="nav-link" to="/">HOME</RouterLink>
 				</li>
 			</ul>
 
 			<ul class="navbar-nav align-items-center">
 				<li class="nav-item d-none d-lg-block ms-3">
-					<RouterLink to="/user/profile" class="btn profile-btn px-3">
+					<RouterLink to="/" class="btn profile-btn px-3">
 						<i class="fa fa-car me-2"></i>
-						Profile
+						HOME
 					</RouterLink>
 				</li>
 
@@ -48,7 +44,7 @@
 </template>
 
 <script>
-import axios from 'axios';
+import api from '@/services/api';
 
 export default {
 	name: 'userNavbar',
@@ -83,9 +79,10 @@ export default {
 			if (!confirmLogout) return;
 
 			try {
-				await axios.post('http://localhost:3000/api/user/logout', {}, { withCredentials: true });
+				await api.post('/user/logout', {}, { withCredentials: true }); // clear cookie
+				this.$store.commit('CLEAR_USER'); // clear Vuex
 				this.$router.push('/login');
-			} catch (err) {
+			} catch {
 				alert('Logout failed');
 			}
 		},
@@ -98,7 +95,6 @@ export default {
 	background-color: transparent !important;
 }
 
-/* Links */
 .nav-link {
 	color: white !important;
 	font-weight: 500;
@@ -108,21 +104,18 @@ export default {
 	color: #ff4d30 !important;
 }
 
-/* Logo */
 .navbar-brand img {
 	object-fit: contain;
 }
 
-/* Back Button */
 .back-btn {
 	font-size: 0.9rem;
 	padding: 0.25rem 0.6rem;
-	margin-right: 15px; /* GAP between back button and logo */
+	margin-right: 15px;
 }
 
-/* Profile Button Custom */
 .profile-btn {
-	background-color: #3b3b46; /* Blue */
+	background-color: #3b3b46;
 	color: white;
 	border: none;
 	border-radius: 14px;
@@ -137,9 +130,8 @@ export default {
 	color: rgb(219, 215, 215);
 }
 
-/* Logout Button Custom */
 .logout-btn {
-	background-color: #832e21; /* Orange-red */
+	background-color: #832e21;
 	color: white;
 	border: none;
 	margin: 10px;

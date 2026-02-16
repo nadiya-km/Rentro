@@ -66,7 +66,7 @@ exports.addCar = async (req, res) => {
 	}
 };
 
-// GET recently added cars
+// recently added cars
 exports.getRecentCars = async (req, res) => {
 	try {
 		const cars = await Car.find()
@@ -105,7 +105,7 @@ exports.getAllCars = async (req, res) => {
 
 			return {
 				...car.toObject(),
-				returnDate, // ✅ THIS is what manage.vue displays
+				returnDate,
 			};
 		})
 	);
@@ -152,7 +152,7 @@ exports.updateCar = async (req, res) => {
 			return res.status(404).json({ message: 'Car not found' });
 		}
 
-		// 🔹 Build update object safely
+		// Build update object safely
 		const updateData = {};
 
 		Object.keys(req.body).forEach((key) => {
@@ -168,7 +168,7 @@ exports.updateCar = async (req, res) => {
 				: [req.body['features[]']];
 		}
 
-		// 🔹 Image update (optional)
+		//  Image update (optional)
 		if (req.files && req.files.image) {
 			// delete old image
 			await cloudinary.uploader.destroy(car.image.public_id);
@@ -244,7 +244,7 @@ exports.getCarStats = async (req, res) => {
 	}
 };
 
-//this will redirect to a cars details page when we click on viewdetails button on /cars
+// redirect  cars details page
 
 exports.getCarById = async (req, res) => {
 	try {

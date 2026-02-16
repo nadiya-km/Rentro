@@ -9,8 +9,7 @@ const userRoutes = require('./src/routes/userRoutes.js');
 const adminRoutes = require('./src/routes/admin');
 const carRoutes = require('./src/routes/carRoutes');
 const adminRecentUser = require('./src/routes/admin');
-// const bookingRoutes =require("./src")
-const bookingRoutes = require('./src/routes/booking'); // 👈 ADD THIS
+const bookingRoutes = require('./src/routes/booking');
 
 const path = require('path');
 
@@ -18,35 +17,16 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 
+app.set('trust proxy', 1);
+
 // middleware
 app.use(express.json());
 app.use(cookieParser());
 
-//cors
-// const allowedOrigins = [
-// 	process.env.FRONTEND_URL_LOCAL, // local dev
-// 	process.env.FRONTEND_URL_PROD, // production
-// ];
-// cors
-
-// app.use(
-// 	cors({
-// 		origin: function (origin, callback) {
-// 			if (!origin) return callback(null, true);
-// 			if (!allowedOrigins.includes(origin)) {
-// 				return callback(new Error('CORS policy does not allow access from this origin'), false);
-// 			}
-// 			return callback(null, true);
-// 		},
-// 		credentials: true, // allow cookies/auth headers
-// 	})
-// );
-// ended
-
 // cors
 app.use(
 	cors({
-		origin: 'http://localhost:5173',
+		origin: 'https://rentro-frontend-final.onrender.com',
 		credentials: true, // allow cookies / token in headers
 	})
 );

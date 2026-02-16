@@ -1,11 +1,9 @@
 <template>
 	<div>
-		<!-- Toggle Button (only visible on small screens) -->
 		<button class="toggle-btn btn btn-dark" @click="isOpen = !isOpen">
 			<i class="fa fa-bars"></i>
 		</button>
 
-		<!-- SIDEBAR -->
 		<div :class="['sidebar', { 'sidebar-open': isOpen }]">
 			<h4 class="text-center mb-4">Admin Panel</h4>
 
@@ -41,14 +39,14 @@
 export default {
 	data() {
 		return {
-			isOpen: false, // sidebar hidden on mobile
+			isOpen: false, 
 		};
 	},
 };
 </script>
 
 <style>
-/* MAIN SIDEBAR */
+
 .sidebar {
 	height: 100vh;
 	background: #000;
@@ -61,7 +59,6 @@ export default {
 	z-index: 1000;
 }
 
-/* LINKS */
 .sidebar a {
 	color: #fff;
 	display: block;
@@ -75,7 +72,6 @@ export default {
 	background: #111;
 }
 
-/* TOGGLE BUTTON */
 .toggle-btn {
 	position: fixed;
 	top: 15px;
@@ -84,19 +80,15 @@ export default {
 	display: none;
 }
 
-/* ----------- MOBILE VIEW ----------- */
 @media (max-width: 768px) {
-	/* Hide sidebar by default */
 	.sidebar {
 		left: -260px;
 	}
 
-	/* Show when toggled */
 	.sidebar-open {
 		left: 0;
 	}
 
-	/* Show toggle button */
 	.toggle-btn {
 		display: block;
 	}

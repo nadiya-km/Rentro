@@ -2,16 +2,13 @@
 	<div class="car-page">
 		<div class="container">
 			<div class="glass-layout row">
-				<!-- ===== LEFT : CAR DETAILS ===== -->
 				<div class="col-lg-7 left-section">
-					<!-- Image -->
 					<div class="image-box">
 						<img :src="images[currentIndex]" />
 						<button class="nav prev" @click="prevImage">‹</button>
 						<button class="nav next" @click="nextImage">›</button>
 					</div>
 
-					<!-- Thumbnails -->
 					<div class="thumbs">
 						<img
 							v-for="(img, i) in images"
@@ -22,7 +19,6 @@
 						/>
 					</div>
 
-					<!-- Car Info -->
 					<div class="car-info">
 						<h2>{{ car.name }}</h2>
 
@@ -41,7 +37,6 @@
 					</div>
 				</div>
 
-				<!-- ===== RIGHT : BOOKING CARD ===== -->
 				<div class="col-lg-5 right-section">
 					<div class="booking-card">
 						<h3>Book Your Ride</h3>
@@ -82,7 +77,6 @@
 				</div>
 			</div>
 
-			<!-- SUCCESS MODAL -->
 			<div v-if="showSuccessModal" class="success-overlay">
 				<div class="success-modal">
 					<h2>Booking Confirmed 🎉</h2>
@@ -93,6 +87,7 @@
 		</div>
 	</div>
 </template>
+
 <style scoped>
 .car-page {
 	min-height: 100vh;
@@ -189,7 +184,6 @@
 	color: #ff9960;
 }
 
-/* RIGHT */
 .booking-card {
 	background: rgba(37, 40, 56, 0.95);
 	padding: 24px;
@@ -280,7 +274,7 @@
 </style>
 
 <script>
-import axios from 'axios';
+import api from '@/services/api';
 
 export default {
 	data() {
@@ -326,7 +320,7 @@ export default {
 		await this.$store.dispatch('fetchUser');
 
 		const carId = this.$route.params.id;
-		const res = await axios.get(`http://localhost:3000/api/cars/${carId}`);
+		const res = await api.get(`/cars/${carId}`);
 		this.car = res.data.car;
 		this.images = this.car.images.map((i) => i.url);
 
@@ -335,8 +329,8 @@ export default {
 	methods: {
 		async confirmBooking() {
 			try {
-				const res = await axios.post(
-					'http://localhost:3000/api/bookings',
+				const res = await api.post(
+					'/bookings',
 					{
 						carId: this.car._id,
 						pickupLocation: this.booking.pickupLocation,

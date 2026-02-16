@@ -1,25 +1,21 @@
 <template>
 	<div>
-		<Navbar v-if="!$route.meta.hideMainNavbar" />
-
-		<!-- ADMIN NAVBAR  -->
 		<adminNavbar v-if="$route.meta.showAdminNavbar" />
-
-		<!-- user  -->
-		<userNavbar v-if="$route.meta.showUserNavbar" />
-
-		<!-- Show admin sidebar -->
+		<userNavbar
+			v-else-if="isLoggedIn && (!$route.meta.hideMainNavbar || $route.meta.showUserNavbar)"
+		/>
+		<Navbar v-else-if="!isLoggedIn && !$route.meta.hideMainNavbar" />
 		<Sidebar v-if="$route.meta.showAdminSidebar" />
-
 		<router-view />
 	</div>
 </template>
 
 <script>
+import { mapGetters, mapActions } from 'vuex';
 import Navbar from '@/components/navbar.vue';
 import adminNavbar from '@/components/adminNavbar.vue';
-import userNavbar from './components/userNavbar.vue';
-import Sidebar from './components/sidebar.vue';
+import userNavbar from '@/components/userNavbar.vue';
+import Sidebar from '@/components/sidebar.vue';
 
 export default {
 	components: {
@@ -28,18 +24,17 @@ export default {
 		userNavbar,
 		Sidebar,
 	},
+
+	computed: {
+		...mapGetters(['isLoggedIn']),
+	},
+
+	async mounted() {
+		await this.fetchUser(); // checks login on refresh
+	},
+
+	methods: {
+		...mapActions(['fetchUser']),
+	},
 };
 </script>
-<style>
-/* body {
-   background: linear-gradient(
-  180deg,
-  #C8C6D0 5%,
-  #232727 35%,
-  #232727 55%,
-  #C8C6D0 75%,
-  #0D1D25 100%
-);
-
-  } */
-</style>

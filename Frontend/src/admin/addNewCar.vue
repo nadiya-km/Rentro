@@ -10,7 +10,6 @@
 
         <form @submit.prevent="submitCar" enctype="multipart/form-data">
 
-          <!-- Row 1 -->
           <div class="form-row">
             <div class="form-group col-md-4">
               <label>Car Name *</label>
@@ -34,7 +33,6 @@
             </div>
           </div>
 
-          <!-- Row 2 -->
           <div class="form-row">
             <div class="form-group col-md-3">
               <label>Seats</label>
@@ -65,7 +63,6 @@
             </div>
           </div>
 
-          <!-- Status -->
           <div class="form-group">
             <label>Status</label>
             <select v-model="car.status" class="form-control"  required>
@@ -75,13 +72,11 @@
             </select>
           </div>
 
-          <!-- Description -->
           <div class="form-group">
             <label>Short Description</label>
             <textarea v-model="car.description" class="form-control"  rows="3" placeholder="Add highlights: AC, Driver, luggage capacity, etc."></textarea>
           </div>
 
-          <!-- Features -->
           <div class="form-group">
             <label>Features</label>
             <div class="d-flex flex-wrap mt-2">
@@ -109,13 +104,11 @@
             </div>
           </div>
 
-          <!-- Image Upload -->
           <div class="form-group">
             <label>Car Image</label>
             <input type="file" class="form-control" multiple accept="image/*" @change="fileSelected">
           </div>
 
-          <!-- Submit -->
           <button type="submit" class="btn btn-dark btn-block mt-3">
             Add Car
           </button>
@@ -130,7 +123,7 @@
 
 <script>
 import Sidebar from '@/components/sidebar.vue';
-import axios from "axios";
+import api from '@/services/api';
 
 export default {
   name: "AddNewCar",
@@ -164,7 +157,6 @@ methods: {
     try {
       const formData = new FormData();
 
-      // append text fields
       formData.append("name", this.car.name);
       formData.append("year", this.car.year);
       formData.append("category", this.car.category);
@@ -175,18 +167,15 @@ methods: {
       formData.append("status", this.car.status);
       formData.append("description", this.car.description);
 
-      //  features is ARRAY → backend expects array/string
       this.car.features.forEach((feature) => {
         formData.append("features", feature);
       });
 
-      // append image
           this.car.images.forEach((file) => {
           formData.append("images", file);
         });
 
-      // API call
-      const res = await axios.post( "http://localhost:3000/api/cars/add",
+      const res = await api.post( "/cars/add",
         formData,
         {
           headers: {

@@ -1,12 +1,11 @@
 <template>
 	<div class="login-wrapper d-flex justify-content-center align-items-center">
 		<div class="login-card shadow-lg p-4">
-			<!-- Logo -->
+
 			<div class="text-center mb-3">
 				<img src="@/assets/images/logo.png" height="60" />
 			</div>
 
-			<!-- Title -->
 			<h3 class="text-center mb-4 text-light">Reset Password</h3>
 
 			<form @submit.prevent="resetPassword">
@@ -99,7 +98,6 @@ export default {
 </script>
 
 <style scoped>
-/* RENTRO Background - matches home/cars */
 .login-wrapper {
 	min-height: 100vh;
 	padding: 20px;
@@ -109,7 +107,6 @@ export default {
 	color: #fdf4e6;
 }
 
-/* RENTRO Glass Card */
 .login-card {
 	width: 100%;
 	max-width: 420px;
@@ -126,7 +123,6 @@ export default {
 	box-shadow: 0 40px 80px rgba(255, 120, 70, 0.3);
 }
 
-/* RENTRO Form Inputs */
 .form-group label {
 	color: #fdf4e6;
 	font-weight: 500;
@@ -155,7 +151,6 @@ export default {
 	outline: none;
 }
 
-/* RENTRO Orange Button */
 .login-btn {
 	background: linear-gradient(135deg, #ff9960, #ff4d30);
 	border: none;
@@ -182,7 +177,6 @@ export default {
 	color: #ff6b6b !important;
 }
 
-/* Responsive */
 @media (max-width: 480px) {
 	.login-card {
 		margin: 0 10px;

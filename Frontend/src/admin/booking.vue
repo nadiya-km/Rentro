@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import api from '@/services/api';
 
 export default {
   name: "AdminAllBookings",
@@ -65,7 +65,7 @@ export default {
 
   async mounted() {
     try {
-      const res = await axios.get( "http://localhost:3000/api/bookings/admin", { withCredentials: true }  );
+      const res = await api.get( "bookings/admin", { withCredentials: true }  );
 
       this.bookings = res.data.bookings.map((b) => ({
         id: b._id,
@@ -95,7 +95,7 @@ export default {
 
 <style scoped>
 .admin-bookings {
-  margin-left: 260px; /* sidebar gap */
+  margin-left: 260px;
   padding: 20px;
   padding-top: 110px;
   background: #f5f6fa;
@@ -137,7 +137,6 @@ th {
   font-weight: 600;
 }
 
-/* Badges */
 .badge {
   padding: 4px 10px;
   font-size: 12px;
@@ -160,7 +159,6 @@ th {
   background: #007bff;
 }
 
-/* View Button */
 .view-btn {
   background: #00aaff;
   color: #fff;
@@ -175,10 +173,9 @@ th {
   background: #0088cc;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .admin-bookings {
-    margin-left: 0; /* remove sidebar gap on small screens */
+    margin-left: 0; 
   }
 
   th, td {

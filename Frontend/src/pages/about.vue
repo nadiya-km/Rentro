@@ -1,6 +1,5 @@
 <template>
 	<div class="page">
-		<!-- Hero -->
 		<section class="about-hero container my-5 text-center">
 			<h1 class="hero-title">
 				About
@@ -9,7 +8,6 @@
 			<p class="hero-subtitle">Premium self-drive car rentals reimagined for the modern traveler</p>
 		</section>
 
-		<!-- Story -->
 		<section class="story-section container mb-5">
 			<div class="row align-items-center">
 				<div class="col-lg-6 mb-4">
@@ -40,7 +38,6 @@
 			</div>
 		</section>
 
-		<!-- Mission -->
 		<section class="mission-section container mb-5">
 			<div class="glass-card text-center p-5">
 				<h2 class="section-title mb-4">Our Mission</h2>
@@ -73,11 +70,9 @@
 			</div>
 		</section>
 
-		<!-- Team -->
 		<section class="team-section container text-center">
 			<h2 class="section-title mb-5">Meet Our Team</h2>
 			<div class="row">
-				<!-- src="https://media.licdn.com/dms/image/v2/C5603AQELgisVvmCAvA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1596261422263?e=1767830400&v=beta&t=T-5rWWtnsVpuWWzZbMsXdqhIj0dVz6btS2P5-y4EyaE" -->
 				<div class="col-md-4 mb-4">
 					<div class="team-card">
 						<img
@@ -91,7 +86,7 @@
 				<div class="col-md-4 mb-4">
 					<div class="team-card">
 						<img
-							src="https://media.licdn.com/dms/image/v2/D5603AQG6osup7bkk0Q/profile-displayphoto-shrink_400_400/B56ZSR_iC4GoAg-/0/1737616140918?e=1767830400&v=beta&t=vjjFkZ3XfF235IjTIaDveXb_OLu5kTJIq2SfH_92_UU"
+							src="https://media.istockphoto.com/id/2198863601/vector/fill-avatar-user-profile-person-icon-in-black-color-gender-neutral-silhouette-profile.jpg?s=612x612&w=0&k=20&c=bUM7-mREhpuKHcRDMRQNUmQrqFHChzPDuBtlUJRft3o="
 							class="team-avatar"
 						/>
 						<h5>Ranfees</h5>
@@ -114,7 +109,6 @@
 </template>
 
 <style scoped>
-/*  page background */
 .page {
 	min-height: 100vh;
 	margin: 0;

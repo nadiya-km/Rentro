@@ -4,7 +4,6 @@ const Admin = require('../models/Admin.js');
 const User = require('../models/User.js');
 const Booking = require('../models/Booking.js');
 
-
 exports.adminLogin = async (req, res) => {
 	try {
 		const { email, password } = req.body;
@@ -23,11 +22,14 @@ exports.adminLogin = async (req, res) => {
 			expiresIn: '1d',
 		});
 
-		// send httpOnly cookie
-		res
-			.cookie('adminToken', token, { httpOnly: true, sameSite: 'lax' })
-			.status(200)
-			.json({ message: 'Login successful' });
+		res.cookie('adminToken', token, {
+			httpOnly: true,
+			secure: true,
+			sameSite: 'none', // cross-domain
+			maxAge: 24 * 60 * 60 * 1000,
+		});
+
+		res.status(200).json({ message: 'Login successful' });
 	} catch (err) {
 		console.log(err);
 		res.status(500).json({ message: 'Server error' });
@@ -35,11 +37,16 @@ exports.adminLogin = async (req, res) => {
 };
 
 // Admin Logout
+
 exports.adminLogout = (req, res) => {
-	res.clearCookie('adminToken').json({ message: 'Admin logged out' });
+	res.clearCookie('adminToken', {
+		httpOnly: true,
+		secure: true,
+		sameSite: 'none',
+	});
+	res.json({ message: 'Admin logged out' });
 };
 
-/*GET ALL USERS */
 exports.getAllUsers = async (req, res) => {
 	try {
 		const users = await User.find().sort({ createdAt: -1 });
@@ -67,9 +74,6 @@ exports.getAllUsers = async (req, res) => {
 	}
 };
 
-/* =========================
-   RECENT USERS (Dashboard)
-========================= */
 exports.getRecentUsers = async (req, res) => {
 	try {
 		const users = await User.find({ role: 'user' })
@@ -103,7 +107,6 @@ exports.getRecentUsers = async (req, res) => {
 	}
 };
 
-/*USER STATS */
 exports.getUserStats = async (req, res) => {
 	try {
 		const totalUsers = await User.countDocuments({ role: 'user' });
@@ -169,7 +172,6 @@ exports.getRevenueStats = async (req, res) => {
 			{ $group: { _id: null, amount: { $sum: '$totalAmount' } } },
 		]);
 
-		// TODAY REVENUE
 		const todayRevenue = await Booking.aggregate([
 			{
 				$match: {
@@ -180,7 +182,7 @@ exports.getRevenueStats = async (req, res) => {
 			{ $group: { _id: null, amount: { $sum: '$totalAmount' } } },
 		]);
 
-		// WEEKLY REVENUE
+		// weekly revenue
 		const weeklyRevenue = await Booking.aggregate([
 			{
 				$match: {
@@ -191,7 +193,7 @@ exports.getRevenueStats = async (req, res) => {
 			{ $group: { _id: null, amount: { $sum: '$totalAmount' } } },
 		]);
 
-		// MONTHLY REVENUE
+		// monthly revenue
 		const monthlyRevenue = await Booking.aggregate([
 			{
 				$match: {

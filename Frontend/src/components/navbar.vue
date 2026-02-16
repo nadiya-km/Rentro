@@ -1,16 +1,13 @@
 <template>
 	<nav class="navbar navbar-expand-lg navbar-dark fixed-top px-3" :style="navbarStyle">
-		<!-- LOGO -->
 		<RouterLink class="navbar-brand d-flex align-items-center" to="/">
 			<img src="@/assets/images/logo2.png" alt="Logo" height="40" />
 		</RouterLink>
 
-		<!-- MOBILE TOGGLE -->
 		<button class="navbar-toggler" type="button" @click="isOpen = !isOpen">
 			<span class="navbar-toggler-icon"></span>
 		</button>
 
-		<!-- CENTER + RIGHT MENU -->
 		<div :class="['collapse navbar-collapse', isOpen && 'show']">
 			<ul class="navbar-nav mx-auto">
 				<li class="nav-item">
@@ -46,9 +43,9 @@ export default {
 		return {
 			isOpen: false,
 			navbarStyle: {
-				backgroundColor: 'rgba(0,0,0,0.6)', // semi-dark for readability
-				backdropFilter: 'blur(10px)', // glass effect
-				WebkitBackdropFilter: 'blur(10px)', // Safari support
+				backgroundColor: 'rgba(0,0,0,0.6)',
+				backdropFilter: 'blur(10px)',
+				WebkitBackdropFilter: 'blur(10px)',
 				borderRadius: '0 0 10px 10px',
 			},
 		};

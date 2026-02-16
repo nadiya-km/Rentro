@@ -30,7 +30,7 @@
 </template>
 
 <script>
-import axios from 'axios';
+import api from '@/services/api';
 
 export default {
 	name: 'AdminLogin',
@@ -43,13 +43,12 @@ export default {
 	methods: {
 		async loginAdmin() {
 			try {
-				const res = await axios.post(
-					'http://localhost:3000/api/admin/login',
+				const res = await api.post(
+					'/admin/login',
 					{ email: this.email, password: this.password },
-					{ withCredentials: true } // imp
+					{ withCredentials: true } 
 				);
 
-				// Redirect to admin dashboard
 				this.$router.push('/admin/dashboard');
 			} catch (err) {
 				console.log(err.response.data);
@@ -61,7 +60,7 @@ export default {
 </script>
 
 <style scoped>
-/* MAIN CONTAINER */
+
 .admin-login-container {
 	min-height: 100vh;
 	display: flex;
@@ -71,7 +70,6 @@ export default {
 	background: linear-gradient(135deg, #0f0f0f, #2c2c2c);
 }
 
-/* CARD */
 .login-card {
 	width: 100%;
 	max-width: 420px;
@@ -82,14 +80,12 @@ export default {
 	animation: fadeIn 0.5s ease-in-out;
 }
 
-/* LOGO */
 .logo {
 	width: 70px;
 	height: 70px;
 	object-fit: contain;
 }
 
-/* TITLES */
 .title {
 	margin-top: 10px;
 	font-weight: 700;
@@ -100,13 +96,11 @@ export default {
 	color: #555;
 }
 
-/* INPUTS */
 .form-control {
 	height: 45px;
 	border-radius: 10px;
 }
 
-/* LOGIN BUTTON */
 .login-btn {
 	height: 45px;
 	border-radius: 10px;
@@ -119,14 +113,12 @@ export default {
 	background: #333;
 }
 
-/* FORGOT */
 .forgot-text {
 	font-size: 13px;
 	color: #666;
 	cursor: pointer;
 }
 
-/* ANIMATION */
 @keyframes fadeIn {
 	0% {
 		opacity: 0;
@@ -138,7 +130,6 @@ export default {
 	}
 }
 
-/* RESPONSIVE */
 @media (max-width: 480px) {
 	.login-card {
 		padding: 25px;
@@ -148,4 +139,5 @@ export default {
 		font-size: 22px;
 	}
 }
+
 </style>

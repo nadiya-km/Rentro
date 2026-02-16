@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import axios from 'axios';
+import api from '@/services/api';
 import Home from '../pages/home.vue';
 import Login from '@/pages/login.vue';
 import Signup from '@/pages/signup.vue';
@@ -66,15 +66,6 @@ const routes = [
 	{
 		path: '/contact',
 		component: contact,
-	},
-	{
-		path: '/user/profile',
-		component: userProfile,
-		meta: {
-			requiresUser: true,
-			hideMainNavbar: true,
-			showuserNavbar: true,
-		},
 	},
 
 	{
@@ -167,34 +158,20 @@ const router = createRouter({
 	routes,
 });
 
-/* admin route protection */
 router.beforeEach(async (to, from, next) => {
-	if (to.meta.requiresAdmin) {
-		try {
-			await axios.get('http://localhost:3000/api/admin/check-auth', {
-				withCredentials: true,
-			});
-			next(); // admin verified
-		} catch (err) {
-			next('/admin/login'); // not admin
+	try {
+		if (to.meta.requiresAdmin) {
+			await api.get('/admin/check-auth', { withCredentials: true });
 		}
-	} else {
-		next();
-	}
-});
 
-/* user route protection */
-router.beforeEach(async (to, from, next) => {
-	if (to.meta.requiresUser) {
-		try {
-			await axios.get('http://localhost:3000/api/user/check-auth', {
-				withCredentials: true,
-			});
-			next(); // admin verified
-		} catch (err) {
-			next('/login'); // not admin
+		if (to.meta.requiresUser) {
+			await api.get('/user/check-auth', { withCredentials: true });
 		}
-	} else {
+
+		next();
+	} catch (err) {
+		if (to.meta.requiresAdmin) return next('/admin/login');
+		if (to.meta.requiresUser) return next('/login');
 		next();
 	}
 });

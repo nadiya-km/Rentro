@@ -104,9 +104,6 @@ export default {
 					password: this.password,
 				});
 
-				// alert(res.data.message || 'Registered successfully!');
-
-				// Redirect to login page
 				this.$router.push('/login');
 			} catch (err) {
 				alert(err.response?.data?.message || 'Error occurred!');
@@ -117,7 +114,6 @@ export default {
 </script>
 
 <style scoped>
-/* RENTRO Background */
 .signup-wrapper {
 	min-height: 100vh;
 	padding: 20px;
@@ -127,7 +123,6 @@ export default {
 	color: #fdf4e6;
 }
 
-/* RENTRO Glass Card */
 .signup-card {
 	width: 100%;
 	max-width: 460px;
@@ -145,7 +140,6 @@ export default {
 	box-shadow: 0 40px 80px rgba(255, 120, 70, 0.3);
 }
 
-/* Labels */
 .form-group label {
 	color: #fdf4e6;
 	font-weight: 500;
@@ -153,7 +147,6 @@ export default {
 	display: block;
 }
 
-/* RENTRO Form Inputs */
 .form-control {
 	background: rgba(37, 40, 56, 0.8);
 	border: 1px solid rgba(254, 215, 165, 0.2);
@@ -176,7 +169,6 @@ export default {
 	outline: none;
 }
 
-/* RENTRO Orange Button */
 .signup-btn {
 	background: linear-gradient(135deg, #ff9960, #ff4d30);
 	border: none;
@@ -196,7 +188,6 @@ export default {
 	box-shadow: 0 15px 35px rgba(255, 120, 70, 0.6);
 }
 
-/* Links */
 .login-link {
 	color: #ff9960;
 	font-weight: 600;
@@ -208,7 +199,6 @@ export default {
 	text-decoration: underline;
 }
 
-/* Responsive */
 @media (max-width: 480px) {
 	.signup-card {
 		margin: 0 10px;
