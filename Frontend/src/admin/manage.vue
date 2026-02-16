@@ -1,18 +1,13 @@
 <template>
 	<div class="admin-wrapper">
-		<!-- SIDEBAR -->
-		<!-- <sidebar class="sidebar-box" /> -->
-
-		<!-- MAIN CONTENT -->
+	
 		<div class="content">
 			<div class="container-fluid mt-4">
-				<!-- Header -->
 				<div class="d-flex justify-content-between align-items-center mb-3">
 					<h3 class="font-weight-bold">Manage Cars</h3>
-					<router-link to="/admin/addNewCar" class="btn btn-primary">+ Add New Car</router-link>
+					<router-link to="/admin/add-car" class="btn btn-primary">+ Add New Car</router-link>
 				</div>
 
-				<!-- Car Table -->
 				<div class="card shadow-sm">
 					<div class="card-body">
 						<div class="table-responsive">
@@ -92,7 +87,6 @@
 								</tbody>
 							</table>
 
-							<!-- IMAGE MODAL -->
 							<div
 								class="modal fade"
 								id="imageModal"
@@ -132,14 +126,10 @@
 </template>
 
 <script>
-import axios from 'axios';
-// import sidebar from "@/components/sidebar.vue";
+import api from '@/services/api';
 
 export default {
 	name: 'ManageCars',
-	// components: {
-	//   sidebar,
-	// },
 
 	data() {
 		return {
@@ -155,7 +145,7 @@ export default {
 	methods: {
 		async fetchCars() {
 			try {
-				const res = await axios.get('http://localhost:3000/api/cars');
+				const res = await api.get('/cars');
 				this.cars = res.data.cars;
 			} catch (error) {
 				console.error('FETCH CARS ERROR:', error);
@@ -182,7 +172,7 @@ export default {
 			if (!confirm('Are you sure you want to delete this car?')) return;
 
 			try {
-				await axios.delete(`http://localhost:3000/api/cars/${id}`);
+				await api.delete(`/cars/${id}`);
 				this.cars = this.cars.filter((car) => car._id !== id);
 				alert('Car deleted successfully');
 			} catch (error) {

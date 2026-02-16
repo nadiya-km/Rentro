@@ -23,7 +23,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import axios from 'axios';
+import api from '@/services/api';
 
 const user = ref({});
 const loading = ref(true);
@@ -33,7 +33,7 @@ axios.defaults.withCredentials = true;
 
 const fetchProfile = async () => {
 	try {
-		const res = await axios.get('http://localhost:3000/api/user/profile');
+		const res = await api.get('/user/profile');
 		user.value = res.data.user;
 	} catch (err) {
 		error.value = 'Not authenticated';
@@ -44,7 +44,7 @@ const fetchProfile = async () => {
 
 const logout = async () => {
 	try {
-		await axios.post('http://localhost:3000/api/user/logout');
+		await api.post('/user/logout');
 		window.location.href = '/login';
 	} catch (err) {
 		console.error(err);

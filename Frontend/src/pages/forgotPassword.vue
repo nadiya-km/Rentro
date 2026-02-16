@@ -1,18 +1,15 @@
 <template>
 	<div class="login-wrapper d-flex justify-content-center align-items-center">
 		<div class="login-card shadow-lg p-4">
-			<!-- Logo -->
 			<div class="text-center mb-3">
 				<img src="@/assets/images/logo.png" height="60" />
 			</div>
 
-			<!-- Title -->
 			<h3 class="text-center mb-2 text-light">Forgot Password</h3>
 			<p class="text-center text-muted small mb-4">
 				Enter your registered email to receive a reset link
 			</p>
 
-			<!-- Form -->
 			<form @submit.prevent="sendResetLink">
 				<div class="form-group">
 					<label class="text-light">Email</label>
@@ -83,7 +80,6 @@ export default {
 .login-wrapper {
 	min-height: 100vh;
 	padding: 20px;
-	/* RENTRO dusk gradient */
 	background: radial-gradient(ellipse 60% 30% at 20% 5%, rgba(69, 61, 51, 0.4) 0%, transparent 50%),
 		radial-gradient(ellipse 40% 20% at 75% 10%, rgba(54, 48, 37, 0.218) 0%, transparent 60%),
 		linear-gradient(145deg, #2a3f52 0%, #1e2532 40%, #15181f 100%);

@@ -2,7 +2,6 @@
 	<div class="cars-page">
 		<div class="container-fluid mt-4">
 			<div class="row">
-				<!-- LEFT CAPSULE FILTER BAR -->
 				<div class="col-lg-2 col-md-3 filter-sidebar">
 					<div class="filter-glass">
 						<button
@@ -16,13 +15,9 @@
 					</div>
 				</div>
 
-				<!-- RIGHT CONTENT -->
 				<div class="col-lg-10 col-md-9">
-					<!-- MAIN CONTENT -->
 					<div class="content-glass">
-						<!-- CAR GRID -->
 						<div class="row">
-							<!-- CAR GRID -->
 							<div
 								class="col-xl-3 col-lg-4 col-md-6 mb-4"
 								v-for="car in filteredCars"
@@ -70,7 +65,6 @@
 	font-family: 'Inter', sans-serif;
 }
 
-/* BACKGROUND – RENTRO dusk theme but slightly lighter center */
 .cars-page {
 	min-height: 100vh;
 	padding: 60px 0;
@@ -80,7 +74,6 @@
 	color: #fdf4e6;
 }
 
-/* ===== LEFT FILTER SIDEBAR ===== */
 .filter-sidebar {
 	display: flex;
 	justify-content: center;
@@ -92,7 +85,7 @@
 	width: 100%;
 	padding: 12px;
 	border-radius: 18px;
-	background: rgba(10, 12, 20, 0.9); /* darker, opaque base */
+	background: rgba(10, 12, 20, 0.9); 
 	backdrop-filter: blur(18px);
 	border: 1px solid rgba(254, 215, 165, 0.25);
 	display: flex;
@@ -100,11 +93,10 @@
 	gap: 8px;
 }
 
-/* base pill */
 .filter-pill {
 	padding: 10px 16px;
 	border-radius: 999px;
-	background: #252838; /* solid so text is readable */
+	background: #252838;
 	border: 1px solid rgba(254, 215, 165, 0.35);
 	color: #f5e1c9;
 	font-size: 11px;
@@ -117,7 +109,6 @@
 	background: #31364a;
 }
 
-/* active pill with RENTRO accent */
 .filter-pill.active {
 	background: linear-gradient(135deg, #ff9960, #ff4d30);
 	color: #ffffff;
@@ -125,7 +116,6 @@
 	border-color: transparent;
 }
 
-/* ===== AVAILABILITY BADGES ===== */
 .availability {
 	display: inline-block;
 	margin-top: 6px;
@@ -148,7 +138,6 @@
 	border: 1px solid rgba(231, 76, 60, 0.6);
 }
 
-/* ===== TOP PICKUP PANEL ===== */
 .top-glass {
 	margin-bottom: 18px;
 	padding: 14px;
@@ -159,7 +148,6 @@
 	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
 }
 
-/* ===== RIGHT CONTENT GLASS ===== */
 .content-glass {
 	padding: 26px;
 	border-radius: 24px;
@@ -169,7 +157,6 @@
 	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
 }
 
-/* ===== SEARCH BAR ===== */
 .search-box {
 	display: flex;
 	gap: 12px;
@@ -200,7 +187,6 @@
 	box-shadow: 0 10px 26px rgba(255, 120, 70, 0.7);
 }
 
-/* compact */
 .search-box.compact input {
 	padding: 8px 12px;
 	font-size: 12px;
@@ -211,12 +197,11 @@
 	font-size: 12px;
 }
 
-/* ===== CAR CARD ===== */
 .car-card {
 	height: 100%;
 	padding: 18px;
 	border-radius: 20px;
-	background: #1b1e2b; /* solid dark card */
+	background: #1b1e2b; 
 	backdrop-filter: blur(18px);
 	border: 1px solid rgba(254, 215, 165, 0.25);
 	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
@@ -259,7 +244,6 @@
 	color: #f0ddc5;
 }
 
-/* ===== GLASS BUTTON ===== */
 .book-btn {
 	width: 100%;
 	padding: 10px;
@@ -279,7 +263,6 @@
 	box-shadow: 0 10px 30px rgba(255, 120, 70, 0.7);
 }
 
-/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
 	.filter-sidebar {
 		flex-direction: row;
@@ -344,7 +327,7 @@
 </style>
 
 <script>
-import axios from 'axios';
+import api from '@/services/api';
 
 export default {
 	name: 'CarsPage',
@@ -355,7 +338,7 @@ export default {
 
 			filters: ['All Cars', 'Available', 'SUV', 'Sedan', 'Hatchback', 'Luxury'],
 
-			cars: [], // all cars from backend
+			cars: [], 
 			loading: false,
 		};
 	},
@@ -370,7 +353,6 @@ export default {
 				return this.cars.filter((car) => car.status === 'Available');
 			}
 
-			// category filter
 			return this.cars.filter((car) => car.category === this.activeFilter);
 		},
 	},
@@ -385,9 +367,7 @@ export default {
 			try {
 				this.loading = true;
 
-				const res = await axios.get('http://localhost:3000/api/cars');
-
-				// 🔥 YOUR API RETURNS { success, cars }
+				const res = await api.get('/cars');
 				this.cars = res.data.cars;
 			} catch (error) {
 				console.error('Failed to fetch cars', error);
@@ -395,25 +375,15 @@ export default {
 				this.loading = false;
 			}
 		},
-		// async checkLoginStatus() {
-		// 	try {
-		// 		await axios.get('http://localhost:3000/api/user/check-auth', { withCredentials: true });
-		// 		this.userLoggedIn = true;
-		// 	} catch (err) {
-		// 		this.userLoggedIn = false;
-		// 	}
-		// },
+
 		async goToDetails(carId) {
 			try {
-				// check login
-				await axios.get('http://localhost:3000/api/user/check-auth', {
+				await api.get('/user/check-auth', {
 					withCredentials: true,
 				});
 
-				// logged-in user
 				this.$router.push(`/user/cars/${carId}`);
 			} catch {
-				// guest user
 				this.$router.push(`/cars/${carId}`);
 			}
 		},

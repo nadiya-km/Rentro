@@ -1,7 +1,6 @@
 const Booking = require('../models/Booking.js');
 const Car = require('../models/Car.js');
 
-
 exports.createBooking = async (req, res) => {
 	try {
 		const { carId, pickupLocation, dropLocation, pickupDateTime, dropDateTime } = req.body;
@@ -13,12 +12,12 @@ exports.createBooking = async (req, res) => {
 			return res.status(404).json({ message: 'Car not found' });
 		}
 
-		// 🔒 HARD BLOCK: car already marked booked
+		//  car already marked booked
 		if (car.status === 'Booked') {
 			return res.status(400).json({ message: 'Car already booked' });
 		}
 
-		// 🧮 Date validation
+		// Date validation
 		const start = new Date(pickupDateTime);
 		const end = new Date(dropDateTime);
 
@@ -26,7 +25,7 @@ exports.createBooking = async (req, res) => {
 			return res.status(400).json({ message: 'Invalid dates' });
 		}
 
-		// 🔴 DATE OVERLAP CHECK (already correct)
+		//
 		const existingBooking = await Booking.findOne({
 			car: carId,
 			status: 'confirmed',
@@ -40,13 +39,13 @@ exports.createBooking = async (req, res) => {
 			});
 		}
 
-		// 🧮 Calculate days
+		//  Calculate days
 		const totalDays = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
 
-		// 💰 Calculate amount
+		// Calculate amount
 		const totalAmount = totalDays * Number(car.price);
 
-		// ✅ CREATE BOOKING
+		// CREATE BOOKING
 		const booking = await Booking.create({
 			user: userId,
 			car: carId,
@@ -60,7 +59,7 @@ exports.createBooking = async (req, res) => {
 			status: 'confirmed',
 		});
 
-		// 🔥🔥🔥 MOST IMPORTANT FIX
+		//  MOST IMPORTANT FIX
 		await Car.findByIdAndUpdate(carId, {
 			status: 'Booked',
 		});

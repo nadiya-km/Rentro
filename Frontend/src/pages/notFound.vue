@@ -1,6 +1,5 @@
 <template>
 	<div class="page">
-		<!-- Hero 404 -->
 		<section class="notfound-hero container text-center my-5">
 			<div class="error-code">404</div>
 			<h1 class="hero-title mb-3">Page Not Found</h1>
@@ -11,7 +10,6 @@
 			</RouterLink>
 		</section>
 
-		<!-- Funny Car Illustration -->
 		<section class="notfound-illustration container mb-5">
 			<div class="row align-items-center"></div>
 		</section>
@@ -62,7 +60,6 @@ export default {
 	margin: 0 auto 32px;
 }
 
-/* ILLUSTRATION SECTION */
 .lost-car-img {
 	width: 100%;
 	border-radius: 32px;
@@ -106,7 +103,6 @@ export default {
 	box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7);
 }
 
-/* BUTTONS */
 .main-btn {
 	background: linear-gradient(135deg, #ff9960, #ff4d30);
 	border: none;
@@ -135,7 +131,6 @@ export default {
 	color: #fff;
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
 	.error-code {
 		font-size: 5rem;

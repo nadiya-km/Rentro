@@ -38,8 +38,9 @@ exports.login = async (req, res) => {
 
 	res.cookie('userToken', token, {
 		httpOnly: true,
-		sameSite: 'strict',
-		secure: process.env.NODE_ENV === 'production',
+		secure: true, // only secure in prod
+		sameSite: 'none',
+		maxAge: 7 * 24 * 60 * 60 * 1000,
 	});
 
 	res.json({ message: 'Login successful' });
@@ -47,7 +48,12 @@ exports.login = async (req, res) => {
 
 // LOGOUT
 exports.logout = (req, res) => {
-	res.clearCookie('userToken');
+	res.clearCookie('userToken', {
+		httpOnly: true,
+		secure: true,
+		sameSite: 'none',
+	});
+
 	res.json({ message: 'Logged out successfully' });
 };
 exports.forgotPassword = async (req, res) => {
@@ -68,7 +74,7 @@ exports.forgotPassword = async (req, res) => {
 
 		await user.save();
 
-		const resetLink = `http://localhost:5173/user/reset-password?token=${resetToken}`;
+		const resetLink = `https://rentro-frontend-final.onrender.com/user/reset-password?token=${resetToken}`;
 
 		// send email safely
 		try {

@@ -1,12 +1,10 @@
 <template>
 	<div class="page">
-		<!-- Hero -->
 		<section class="contact-hero container my-5 text-center">
 			<h1 class="hero-title">Get In Touch</h1>
 			<p class="hero-subtitle">Ready to hit the road? We're here to help</p>
 		</section>
 
-		<!-- Contact Cards -->
 		<section class="contact-cards container mb-5">
 			<div class="row g-4">
 				<div class="col-lg-4">
@@ -14,8 +12,8 @@
 						<i class="fa-solid fa-phone-volume fa-2x mb-3"></i>
 						<h4>Call Us</h4>
 						<p class="contact-text">24/7 Roadside Assistance</p>
-						<a href="tel:+919876543210" class="btn btn-outline-light rounded-pill px-4">
-							+91 98765 43210
+						<a href="tel:+910000000000" class="btn btn-outline-light rounded-pill px-4">
+							+91 00000 00000
 						</a>
 					</div>
 				</div>
@@ -24,8 +22,8 @@
 						<i class="fa-solid fa-envelope fa-2x mb-3"></i>
 						<h4>Email Us</h4>
 						<p class="contact-text">Response within 2 hours</p>
-						<a href="mailto:hello@rentro.in" class="btn btn-outline-light rounded-pill px-4">
-							hello@rentro.in
+						<a href="mailto:contact@example.com" class="btn btn-outline-light rounded-pill px-4">
+							contact@example.com
 						</a>
 					</div>
 				</div>
@@ -34,7 +32,7 @@
 						<i class="fa-solid fa-whatsapp fa-2x mb-3"></i>
 						<h4>WhatsApp</h4>
 						<p class="contact-text">Instant Support</p>
-						<a href="https://wa.me/919876543210" class="btn btn-outline-light rounded-pill px-4">
+						<a href="https://wa.me/0000000000" class="btn btn-outline-light rounded-pill px-4">
 							Chat Now
 						</a>
 					</div>
@@ -42,74 +40,77 @@
 			</div>
 		</section>
 
-		<!-- Contact Form -->
-		<!-- CONTACT FORM SECTION -->
 		<section class="contact-form-section container mb-5">
 			<div class="row justify-content-center">
 				<div class="col-lg-8">
 					<div class="glass-card p-5">
 						<h2 class="text-center mb-5 section-title">Send us a Message</h2>
-						<form>
+						<form onsubmit="return false;">
 							<div class="row">
 								<div class="col-md-6 mb-4">
-									<input type="text" class="form-control" placeholder="Your Name" />
+									<input type="text" class="form-control" placeholder="Your Name" disabled />
 								</div>
 								<div class="col-md-6 mb-4">
-									<input type="email" class="form-control" placeholder="Your Email" />
+									<input type="email" class="form-control" placeholder="Your Email" disabled />
 								</div>
 							</div>
 							<div class="mb-4">
-								<input type="text" class="form-control" placeholder="Subject" />
+								<input type="text" class="form-control" placeholder="Subject" disabled />
 							</div>
 							<div class="mb-4">
-								<textarea class="form-control" rows="5" placeholder="Your Message"></textarea>
+								<textarea
+									class="form-control"
+									rows="5"
+									placeholder="Your Message"
+									disabled
+								></textarea>
 							</div>
-							<button type="submit" class="btn btn-primary w-100 main-btn">Send Message</button>
+							<button type="submit" class="btn btn-primary w-100 main-btn" disabled>
+								Send Message
+							</button>
 						</form>
+						<p class="text-center mt-3" style="color: #f0ddc5">In progress</p>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- Office Locations -->
 		<section class="locations-section container pb-5">
-			<h2 class="text-center mb-5 section-title">Our Offices</h2>
+			<h2 class="text-center mb-5 section-title">Our Upcoming Offices</h2>
 			<div class="row g-4">
 				<div class="col-md-6">
 					<div class="location-card">
-						<h5>Mumbai HQ</h5>
+						<h5>City 1 Office</h5>
 						<p>
-							Unit 501, The Capital, Bandra Kurla Complex
+							123 Business Street, Downtown Area
 							<br />
-							Bandra East, Mumbai 400051
+							City 1, ZIP CODE
 						</p>
-						<a href="#" class="view-map">View on Map →</a>
 					</div>
 				</div>
 				<div class="col-md-6">
 					<div class="location-card">
-						<h5>Bengaluru</h5>
+						<h5>City 2 Office</h5>
 						<p>
-							3rd Floor, Koramangala Block 80
-
+							456 Corporate Avenue, Tech Park
 							<br />
-							Bengaluru 560038
+							City 2, ZIP CODE
 						</p>
-						<a href="#" class="view-map">View on Map →</a>
 					</div>
 				</div>
 			</div>
 		</section>
 	</div>
 </template>
+
 <style scoped>
-/* page background */
 .page {
 	min-height: 100vh;
 	margin: 0;
 	padding-top: 120px;
 	width: 100%;
-	background: radial-gradient(ellipse 60% 30% at 20% 5%, rgba(85, 78, 66, 0.4) 0%, transparent 70%),
+	background:
+		radial-gradient(ellipse 60% 30% at 20% 5%, rgba(85, 78, 66, 0.4) 0%, transparent 70%),
 		radial-gradient(ellipse 40% 20% at 75% 10%, rgba(22, 19, 15, 0.3) 0%, transparent 60%),
 		linear-gradient(145deg, #2a3f52 0%, #1e2532 40%, #15181f 100%);
 	color: #fdf4e6;
@@ -220,7 +221,6 @@
 	font-size: 1.1rem;
 	line-height: 1.7;
 }
-/* msg */
 .form-control {
 	background: rgba(37, 40, 56, 0.8);
 	border: 1px solid rgba(254, 215, 165, 0.2);
@@ -230,7 +230,7 @@
 	font-size: 15px;
 	transition: all 0.3s ease;
 	width: 100%;
-	resize: vertical; /* for textarea */
+	resize: vertical;
 }
 
 .form-control::placeholder {
@@ -244,7 +244,6 @@
 	outline: none;
 }
 
-/* SEND BUTTON */
 .main-btn {
 	background: linear-gradient(135deg, #ff9960, #ff4d30);
 	border: none;

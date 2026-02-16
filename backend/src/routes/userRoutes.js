@@ -4,7 +4,6 @@ const {
 	login,
 	register,
 	logout,
-	getProfile,
 	forgotPassword,
 	resetPassword,
 	isLoggedIn,
@@ -28,7 +27,7 @@ router.get('/login-status', isAuthenticated, isLoggedIn);
 router.get('/profile', isAuthenticated, (req, res) => {
 	res.json({
 		message: 'User profile',
-		user: req.user, // from JWT / cookie
+		user: req.user,
 	});
 });
 module.exports = router;

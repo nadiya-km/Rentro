@@ -190,17 +190,10 @@
 						</ul>
 					</div>
 
-					<div class="col-lg-3">
-						<h6>Stay Updated</h6>
-						<div class="subscribe-box">
-							<input type="email" placeholder="Enter your email" />
-							<button>
-								<i class="fa-solid fa-paper-plane"></i>
-							</button>
-						</div>
-						<small class="footer-text d-block mt-2">
-							Be the first to know about new cities, offers and features.
-						</small>
+					<div class="logo">
+						<RouterLink class="navbar-brand d-flex align-items-center" to="/">
+							<img src="@/assets/images/logo2.png" alt="Logo" height="40" />
+						</RouterLink>
 					</div>
 				</div>
 
@@ -208,12 +201,6 @@
 
 				<div class="d-flex justify-content-between flex-wrap">
 					<p class="mb-0 footer-text">© 2026 RENTRO. All rights reserved.</p>
-
-					<div class="logo">
-						<RouterLink class="navbar-brand d-flex align-items-center" to="/">
-							<img src="@/assets/images/logo2.png" alt="Logo" height="40" />
-						</RouterLink>
-					</div>
 				</div>
 			</div>
 		</footer>
@@ -230,11 +217,8 @@
 	padding-top: 120px; /* Navbar + breathing room */
 	width: 100%;
 	position: relative;
-	background: radial-gradient(
-			ellipse 60% 30% at 20% 5%,
-			rgba(254, 215, 165, 0.4) 0%,
-			transparent 50%
-		),
+	background:
+		radial-gradient(ellipse 60% 30% at 20% 5%, rgba(254, 215, 165, 0.4) 0%, transparent 50%),
 		radial-gradient(ellipse 40% 20% at 75% 10%, rgba(175, 159, 139, 0.3) 0%, transparent 60%),
 		linear-gradient(145deg, #2a3f52 0%, #1e2532 40%, #15181f 100%);
 	color: #fdf4e6;

@@ -1,13 +1,9 @@
 <template>
 	<div class="admin-wrapper">
-		<!-- <adminNavbar />
-		<sidebar /> -->
-
-		<!-- MAIN CONTENT -->
+	
 		<div class="content">
 			<h3 class="mb-4"><strong>Dashboard Overview</strong></h3>
 
-			<!-- STATS CARDS -->
 			<div class="row">
 				<div class="col-sm-6 col-lg-3 mb-3">
 					<div class="stat-box bg1">
@@ -38,7 +34,6 @@
 				</div>
 			</div>
 
-			<!-- REVENUE SECTION  -->
 			<div class="card-box mt-4">
 				<h4><strong>Revenue Overview</strong></h4>
 
@@ -66,7 +61,6 @@
 				</div>
 			</div>
 
-			<!-- RECENTLY ADDED CARS -->
 			<div class="card-box mt-4">
 				<h4><strong>Recently Added Cars</strong></h4>
 
@@ -111,7 +105,6 @@
 				</div>
 			</div>
 
-			<!-- USER TABLE (UNCHANGED) -->
 			<div class="card-box mt-4">
 				<h4><strong>Recent Users</strong></h4>
 
@@ -144,16 +137,10 @@
 	</div>
 </template>
 <script>
-import axios from 'axios';
-// import adminNavbar from "@/components/adminNavbar.vue";
-// import sidebar from "@/components/sidebar.vue";
+import api from '@/services/api';
 
 export default {
 	name: 'AdminDashboard',
-	//   components: {
-	//     adminNavbar,
-	//     sidebar,
-	//   },
 
 	data() {
 		return {
@@ -186,7 +173,7 @@ export default {
 	methods: {
 		async fetchRecentCars() {
 			try {
-				const res = await axios.get('http://localhost:3000/api/cars/recent');
+				const res = await api.get('/cars/recent');
 				this.recentCars = res.data.cars;
 			} catch (error) {
 				console.error('Failed to fetch recent cars', error);
@@ -195,7 +182,7 @@ export default {
 
 		async fetchCarStats() {
 			try {
-				const res = await axios.get('http://localhost:3000/api/cars/stats');
+				const res = await api.get('/cars/stats');
 				this.stats.totalCars = res.data.stats.totalCars;
 				this.stats.availableCars = res.data.stats.availableCars;
 				this.stats.bookedCars = res.data.stats.bookedCars;
@@ -204,10 +191,9 @@ export default {
 			}
 		},
 
-		// ✅ ADDED
 		async fetchRecentUsers() {
 			try {
-				const res = await axios.get('http://localhost:3000/api/admin/users/recent', {
+				const res = await api.get('/admin/users/recent', {
 					withCredentials: true,
 				});
 				this.recentUsers = res.data.users;
@@ -218,7 +204,7 @@ export default {
 		},
 		async fetchRevenue() {
 			try {
-				const res = await axios.get('http://localhost:3000/api/admin/revenue', {
+				const res = await api.get('/admin/revenue', {
 					withCredentials: true,
 				});
 				this.revenue = res.data.revenue;
@@ -237,7 +223,7 @@ export default {
 		},
 		async fetchUserStats() {
 			try {
-				const res = await axios.get('http://localhost:3000/api/admin/users/stats', {
+				const res = await api.get('/admin/users/stats', {
 					withCredentials: true,
 				});
 
@@ -260,7 +246,6 @@ body {
 	width: 100%;
 }
 
-/* CONTENT AREA */
 .content {
 	margin-left: 260px;
 	padding: 20px;
@@ -268,7 +253,6 @@ body {
 	transition: all 0.3s ease;
 }
 
-/* STAT BOX */
 .card-box {
 	padding: 20px;
 	background: #fff;
@@ -299,7 +283,6 @@ body {
 }
 
 @media (max-width: 768px) {
-	/* Sidebar is hidden by default (handled IN sidebar.vue) */
 	.content {
 		margin-left: 0 !important;
 		width: 100% !important;

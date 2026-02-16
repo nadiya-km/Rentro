@@ -1,46 +1,42 @@
-const express = require("express");
+const express = require('express');
 const router = express.Router();
 
 const {
-  adminLogin,
-  adminLogout,
-  getRecentUsers,
-  getUserStats,
-  getAllUsers,
-  deleteUser,
- getRevenueStats,
-} = require("../controllers/admin");
+	adminLogin,
+	adminLogout,
+	getRecentUsers,
+	getUserStats,
+	getAllUsers,
+	deleteUser,
+	getRevenueStats,
+} = require('../controllers/admin');
 
-const { isAdmin } = require("../middleware/admin");
+const { isAdmin } = require('../middleware/admin');
 
-/* 
-   AUTH ROUTES
- */
-router.post("/login", adminLogin);
-router.post("/logout", adminLogout);
+// auth routes
+router.post('/login', adminLogin);
+router.post('/logout', adminLogout);
 
-router.get("/check-auth", isAdmin, (req, res) => {
-  res.status(200).json({ ok: true });
+router.get('/check-auth', isAdmin, (req, res) => {
+	res.status(200).json({ ok: true });
 });
 
-router.get("/dashboard", isAdmin, (req, res) => {
-  res.json({ message: `Welcome ${req.admin.name}` });
+router.get('/dashboard', isAdmin, (req, res) => {
+	res.json({ message: `Welcome ${req.admin.name}` });
 });
-
-/* */
 
 //  all users (for manage users page)
-router.get("/users", isAdmin, getAllUsers);
+router.get('/users', isAdmin, getAllUsers);
 
 //  recent users (dashboard)
-router.get("/users/recent", isAdmin, getRecentUsers);
+router.get('/users/recent', isAdmin, getRecentUsers);
 
 //  user count
-router.get("/users/stats", isAdmin, getUserStats);
+router.get('/users/stats', isAdmin, getUserStats);
 
 //  delete user
-router.delete("/users/:id", isAdmin, deleteUser);
+router.delete('/users/:id', isAdmin, deleteUser);
 // get revenue
-router.get("/revenue", isAdmin, getRevenueStats);
+router.get('/revenue', isAdmin, getRevenueStats);
 
 module.exports = router;

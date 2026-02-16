@@ -10,8 +10,6 @@
 
         <form @submit.prevent="updateCar" enctype="multipart/form-data">
 
-
-          <!-- Row 1 -->
           <div class="form-row">
             <div class="form-group col-md-4">
               <label>Car Name *</label>
@@ -36,7 +34,6 @@
             </div>
           </div>
 
-          <!-- Row 2 -->
           <div class="form-row">
             <div class="form-group col-md-3">
               <label>Seats</label>
@@ -67,7 +64,6 @@
             </div>
           </div>
 
-          <!-- Status -->
           <div class="form-group">
             <label>Status</label>
             <select v-model="car.status" class="form-control">
@@ -77,14 +73,12 @@
             </select>
           </div>
 
-          <!-- Description -->
           <div class="form-group">
             <label>Short Description</label>
             <textarea v-model="car.description" class="form-control" rows="3"
               placeholder="Add highlights: AC, Driver, luggage capacity, etc."></textarea>
           </div>
 
-          <!-- Features -->
           <div class="form-group">
             <label>Features</label>
             <div class="d-flex flex-wrap mt-2">
@@ -112,13 +106,11 @@
             </div>
           </div>
 
-          <!-- Image Upload -->
           <div class="form-group">
             <label>Car Image</label>
             <input type="file" class="form-control" @change="fileSelected">
           </div>
 
-          <!-- Submit -->
           <button type="submit" class="btn btn-dark btn-block mt-3">
             Update Car
           </button>
@@ -132,7 +124,7 @@
   </div>
 </template>
 <script>
-import axios from "axios";
+import api from '@/services/api';
 
 
 export default {
@@ -158,8 +150,8 @@ export default {
 
   async mounted() {
     try {
-      const res = await axios.get(
-        `http://localhost:3000/api/cars/${this.$route.params.id}`
+      const res = await api.get(
+        `/cars/${this.$route.params.id}`
       );
       this.car = res.data.car;
     } catch (err) {
@@ -176,7 +168,6 @@ export default {
       try {
         const formData = new FormData();
 
-        // Append ONLY non-empty fields
         Object.entries(this.car).forEach(([key, value]) => {
           if (
             value !== "" &&
@@ -196,14 +187,14 @@ export default {
           formData.append("image", this.image);
         }
 
-        await axios.put(
-          `http://localhost:3000/api/cars/${this.car._id}`,
+        await api.put(
+          `/cars/${this.car._id}`,
           formData,
           { headers: { "Content-Type": "multipart/form-data" } }
         );
 
         alert("Car updated successfully");
-        this.$router.push("/admin/manageCars");
+        this.$router.push("/admin/manage-cars");
       } catch (error) {
         console.error("UPDATE CAR ERROR:", error);
         alert("Update failed");

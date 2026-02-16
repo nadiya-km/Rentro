@@ -1,19 +1,13 @@
 <template>
   <div class="admin-wrapper">
 
-    <!-- SIDEBAR -->
-    <!-- <sidebar class="sidebar-box" /> -->
-
-    <!-- MAIN -->
     <div class="content">
       <div class="container-fluid mt-4">
 
-        <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h3 class="font-weight-bold">Manage Users</h3>
         </div>
 
-        <!-- Users Table -->
         <div class="card shadow-sm">
           <div class="card-body">
             <div class="table-responsive">
@@ -79,30 +73,27 @@
   </div>
 </template>
 <script>
-import axios from "axios";
+import api from "@/services/api";
 import sidebar from "@/components/sidebar.vue";
 
 export default {
-  // components: {
-  //   sidebar,
-  // },
 
   data() {
     return {
-      users: [], // ✅ dynamic users
+      users: [],
     };
   },
 
   mounted() {
-    this.fetchUsers(); // ✅ load users on page load
+    this.fetchUsers(); 
   },
 
   methods: {
     async fetchUsers() {
       try {
-        const res = await axios.get(
-          "http://localhost:3000/api/admin/users",
-          { withCredentials: true } // 🔐 admin auth
+        const res = await api.get(
+          "/admin/users",
+          { withCredentials: true } 
         );
         this.users = res.data.users;
       } catch (error) {
@@ -124,12 +115,12 @@ export default {
 
     async toggleStatus(user) {
       try {
-        await axios.put(
-          `http://localhost:3000/api/admin/users/${user._id}/toggle`,
+        await api.put(
+          `/admin/users/${user._id}/toggle`,
           {},
           { withCredentials: true }
         );
-        this.fetchUsers(); // refresh list
+        this.fetchUsers();
       } catch (error) {
         console.error("FAILED TO TOGGLE STATUS", error);
       }
@@ -139,11 +130,11 @@ export default {
       if (!confirm("Are you sure you want to delete this user?")) return;
 
       try {
-        await axios.delete(
-          `http://localhost:3000/api/admin/users/${user._id}`,
+        await api.delete(
+          `/admin/users/${user._id}`,
           { withCredentials: true }
         );
-        this.fetchUsers(); // refresh list
+        this.fetchUsers();
       } catch (error) {
         console.error("FAILED TO DELETE USER", error);
       }
@@ -173,7 +164,6 @@ export default {
   transition: 0.3s ease-in-out;
 }
 
-/* MOBILE */
 @media (max-width: 768px) {
   .sidebar-box {
     display: none;
